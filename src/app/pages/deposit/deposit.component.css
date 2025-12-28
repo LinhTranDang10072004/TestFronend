@@ -1,0 +1,743 @@
+.deposit-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.deposit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.balance-card,
+.deposit-form-card,
+.payment-info-card {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.balance-card h2,
+.deposit-form-card h2,
+.payment-info-card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.balance-info {
+  text-align: center;
+}
+
+.balance-amount {
+  font-size: 48px;
+  font-weight: bold;
+  color: #4caf50;
+  margin: 20px 0;
+}
+
+.balance-details {
+  color: #666;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.balance-details strong {
+  color: #333;
+}
+
+.deposit-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4caf50;
+}
+
+input.error {
+  border-color: #f44336;
+}
+
+.error-message {
+  color: #f44336;
+  font-size: 12px;
+}
+
+.alert {
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.alert-error {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef5350;
+}
+
+.alert-success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #4caf50;
+}
+
+.btn {
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.payment-details {
+  margin: 20px 0;
+}
+
+.payment-details p {
+  margin: 10px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.note-box {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+.note-box p {
+  margin: 0;
+  color: #856404;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Quick Amount Buttons */
+.quick-amounts {
+  margin-top: 15px;
+}
+
+.quick-amount-label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.quick-amount-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-quick-amount {
+  padding: 8px 16px;
+  border: 2px solid #4caf50;
+  background: white;
+  color: #4caf50;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-quick-amount:hover {
+  background: #4caf50;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Payment Instructions Card */
+.payment-instructions-card {
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  border: 2px solid #4caf50;
+}
+
+.payment-instructions-card h2 {
+  color: #4caf50;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.payment-instructions-card h3 {
+  color: #333;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Bank Info Section */
+.bank-info-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-weight: 500;
+  color: #666;
+  font-size: 14px;
+}
+
+.info-row .value {
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+  text-align: right;
+}
+
+.info-row .value.amount {
+  color: #4caf50;
+  font-size: 18px;
+}
+
+.info-row .value.account-number {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: monospace;
+}
+
+/* Reference Code Section */
+.reference-code-section {
+  background: #fff3cd;
+  padding: 25px;
+  border-radius: 8px;
+  margin: 25px 0;
+  border: 2px solid #ffc107;
+}
+
+.reference-code-section h3 {
+  color: #856404;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.reference-code-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 15px;
+  border-radius: 6px;
+  border: 2px dashed #ffc107;
+  margin-bottom: 15px;
+}
+
+.reference-code {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  word-break: break-all;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+.btn-copy-code {
+  padding: 10px 20px;
+  background: #ffc107;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-copy-code:hover {
+  background: #ffb300;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+}
+
+.btn-copy {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.2s;
+}
+
+.btn-copy:hover {
+  transform: scale(1.2);
+}
+
+.warning-note {
+  color: #856404;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.warning-note strong {
+  color: #d68910;
+}
+
+/* QR Code Section */
+.qr-code-section {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  margin: 25px 0;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.qr-code-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.qr-image {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+}
+
+.qr-note {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.qr-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+/* User Account Section */
+.user-account-section {
+  background: #e3f2fd;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px solid #90caf9;
+}
+
+.user-account-section h3 {
+  color: #1976d2;
+  margin-top: 0;
+}
+
+.user-account-section .note {
+  color: #1565c0;
+  font-size: 13px;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* Transaction Info */
+.transaction-info {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.transaction-info p {
+  margin: 8px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.status-pending {
+  color: #ff9800;
+  font-weight: 600;
+}
+
+.transaction-info .note {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: #757575;
+  color: white;
+  margin-top: 20px;
+}
+
+.btn-secondary:hover {
+  background-color: #616161;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(117, 117, 117, 0.3);
+}
+
+/* ========== MOBILE RESPONSIVE STYLES ========== */
+@media (max-width: 768px) {
+  .deposit-container {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .deposit-content {
+    gap: 20px;
+  }
+
+  .balance-card,
+  .deposit-form-card,
+  .payment-instructions-card {
+    padding: 20px 15px;
+    border-radius: 12px;
+  }
+
+  .balance-amount {
+    font-size: 36px;
+    margin: 15px 0;
+  }
+
+  .balance-details {
+    font-size: 13px;
+  }
+
+  /* Form inputs - larger touch targets */
+  input,
+  textarea {
+    padding: 14px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-radius: 8px;
+  }
+
+  /* Quick amount buttons - mobile friendly */
+  .quick-amount-buttons {
+    gap: 8px;
+  }
+
+  .btn-quick-amount {
+    padding: 10px 14px;
+    font-size: 13px;
+    min-height: 44px; /* Minimum touch target size */
+    flex: 1 1 calc(50% - 4px); /* 2 columns on mobile */
+  }
+
+  /* Payment instructions - mobile layout */
+  .payment-instructions-card {
+    padding: 20px 15px;
+  }
+
+  .payment-instructions-card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .payment-instructions-card h3 {
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 12px;
+  }
+
+  /* Bank info - stack on mobile */
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 15px 0;
+  }
+
+  .info-row .label {
+    font-size: 13px;
+  }
+
+  .info-row .value {
+    font-size: 15px;
+    text-align: left;
+    word-break: break-all;
+  }
+
+  .info-row .value.amount {
+    font-size: 20px;
+  }
+
+  .info-row .value.account-number {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Reference code - mobile friendly */
+  .reference-code-section {
+    padding: 20px 15px;
+    margin: 20px 0;
+  }
+
+  .reference-code-section h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .reference-code-box {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .reference-code {
+    font-size: 14px;
+    padding: 12px;
+    word-break: break-all;
+    text-align: center;
+  }
+
+  .btn-copy-code {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+
+  .warning-note {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* QR Code - mobile optimized */
+  .qr-code-section {
+    padding: 20px 15px;
+    margin: 20px 0;
+  }
+
+  .qr-image {
+    max-width: 250px;
+    padding: 8px;
+  }
+
+  .qr-note {
+    font-size: 13px;
+  }
+
+  /* User account section */
+  .user-account-section {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  .user-account-section h3 {
+    font-size: 16px;
+  }
+
+  /* Transaction info */
+  .transaction-info {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  .transaction-info p {
+    font-size: 13px;
+  }
+
+  /* Buttons - larger touch targets */
+  .btn {
+    padding: 16px;
+    font-size: 16px;
+    min-height: 48px; /* Minimum touch target */
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .btn-secondary {
+    margin-top: 15px;
+  }
+
+  /* Copy button */
+  .btn-copy {
+    font-size: 20px;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Extra small devices (phones in portrait) */
+@media (max-width: 480px) {
+  .deposit-container {
+    padding: 8px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .balance-amount {
+    font-size: 32px;
+  }
+
+  .quick-amount-buttons {
+    flex-direction: column;
+  }
+
+  .btn-quick-amount {
+    width: 100%;
+    flex: none;
+  }
+
+  .reference-code {
+    font-size: 12px;
+  }
+
+  .qr-image {
+    max-width: 200px;
+  }
+
+  .payment-instructions-card h2 {
+    font-size: 18px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover,
+  .btn-quick-amount:hover,
+  .btn-copy-code:hover {
+    transform: none;
+  }
+
+  /* Add active states for touch feedback */
+  .btn-primary:active {
+    background-color: #45a049;
+    transform: scale(0.98);
+  }
+
+  .btn-secondary:active {
+    background-color: #616161;
+    transform: scale(0.98);
+  }
+
+  .btn-quick-amount:active {
+    background: #4caf50;
+    color: white;
+    transform: scale(0.95);
+  }
+
+  .btn-copy-code:active {
+    background: #ffb300;
+    transform: scale(0.98);
+  }
+
+  .btn-copy:active {
+    transform: scale(1.1);
+  }
+}
+
+/* Prevent text selection on buttons for better mobile UX */
+.btn,
+.btn-quick-amount,
+.btn-copy-code,
+.btn-copy {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Improve scrolling on mobile */
+.deposit-content {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix iOS input zoom */
+@media screen and (max-width: 768px) {
+  input[type="number"],
+  input[type="text"],
+  textarea {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+}
+

@@ -1,0 +1,100 @@
+<div class="profile-container">
+  <h1>Thông tin tài khoản</h1>
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else {
+    <div class="profile-content">
+      <div class="profile-section">
+        <h2>Thông tin cá nhân</h2>
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              [value]="authService.user()?.email"
+              disabled
+              class="disabled-input"
+            />
+            <small class="form-hint">Email không thể thay đổi</small>
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Họ và tên</label>
+            <input
+              type="text"
+              id="fullName"
+              formControlName="fullName"
+              placeholder="Nhập họ và tên"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phoneNumber">Số điện thoại</label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              formControlName="phoneNumber"
+              placeholder="Nhập số điện thoại"
+            />
+          </div>
+
+          @if (error()) {
+            <div class="alert alert-error">{{ error() }}</div>
+          }
+
+          @if (success()) {
+            <div class="alert alert-success">{{ success() }}</div>
+          }
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving() || profileForm.invalid"
+          >
+            @if (saving()) {
+              Đang lưu...
+            } @else {
+              Cập nhật thông tin
+            }
+          </button>
+        </form>
+      </div>
+
+      @if (stats()) {
+        <div class="stats-section">
+          <h2>Thống kê</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">📦</div>
+              <div class="stat-value">{{ stats()!.totalOrders }}</div>
+              <div class="stat-label">Tổng đơn hàng</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">✅</div>
+              <div class="stat-value">{{ stats()!.completedOrders }}</div>
+              <div class="stat-label">Đơn hoàn thành</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💰</div>
+              <div class="stat-value">{{ formatCurrency(stats()!.totalSpent) }}</div>
+              <div class="stat-label">Tổng chi tiêu</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💳</div>
+              <div class="stat-value">{{ formatCurrency(stats()!.balance) }}</div>
+              <div class="stat-label">Số dư hiện tại</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">⭐</div>
+              <div class="stat-value">{{ getUserLevelText(stats()!.userLevel) }}</div>
+              <div class="stat-label">Cấp thành viên</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+

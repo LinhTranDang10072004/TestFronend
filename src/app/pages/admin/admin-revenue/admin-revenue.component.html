@@ -1,0 +1,139 @@
+<div class="revenue-container">
+  <div class="page-header">
+    <h1>Doanh số</h1>
+    <div class="date-filters">
+      <label>Từ ngày:</label>
+      <input type="date" [(ngModel)]="startDate" />
+      <label>Đến ngày:</label>
+      <input type="date" [(ngModel)]="endDate" />
+      <button class="btn btn-primary" (click)="applyFilters()">Áp dụng</button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else if (summary()) {
+    <!-- Summary -->
+    <div class="summary-section">
+      <h2>Tổng quan</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Tổng doanh thu</h3>
+          <div class="summary-value">{{ formatCurrency(summary()!.revenue.totalRevenue) }}</div>
+        </div>
+        <div class="summary-card">
+          <h3>Tổng nạp tiền</h3>
+          <div class="summary-value">{{ formatCurrency(summary()!.revenue.totalDeposits) }}</div>
+        </div>
+        <div class="summary-card">
+          <h3>Tổng đơn hàng</h3>
+          <div class="summary-value">{{ summary()!.revenue.totalOrders }}</div>
+        </div>
+        <div class="summary-card">
+          <h3>Đơn hàng hoàn thành</h3>
+          <div class="summary-value success">{{ summary()!.revenue.completedOrders }}</div>
+        </div>
+        <div class="summary-card">
+          <h3>Đơn hàng đang chờ</h3>
+          <div class="summary-value warning">{{ summary()!.revenue.pendingOrders }}</div>
+        </div>
+        <div class="summary-card">
+          <h3>Tổng người dùng</h3>
+          <div class="summary-value">{{ summary()!.users.total }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Revenue -->
+    @if (dailyRevenue().length > 0) {
+      <div class="section">
+        <h2>Doanh số theo ngày</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Doanh thu</th>
+                <th>Số đơn hàng</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of dailyRevenue(); track item.date) {
+                <tr>
+                  <td>{{ formatDate(item.date) }}</td>
+                  <td class="currency">{{ formatCurrency(item.revenue) }}</td>
+                  <td>{{ item.orderCount }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- Service Revenue -->
+    @if (serviceRevenue().length > 0) {
+      <div class="section">
+        <h2>Doanh số theo dịch vụ</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dịch vụ</th>
+                <th>Danh mục</th>
+                <th>Doanh thu</th>
+                <th>Số đơn hàng</th>
+                <th>Tổng số lượng</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of serviceRevenue(); track item.serviceId) {
+                <tr>
+                  <td>{{ item.serviceName }}</td>
+                  <td>{{ item.categoryName }}</td>
+                  <td class="currency">{{ formatCurrency(item.revenue) }}</td>
+                  <td>{{ item.orderCount }}</td>
+                  <td>{{ item.totalQuantity.toLocaleString('vi-VN') }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- Category Revenue -->
+    @if (categoryRevenue().length > 0) {
+      <div class="section">
+        <h2>Doanh số theo danh mục</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Danh mục</th>
+                <th>Doanh thu</th>
+                <th>Số đơn hàng</th>
+                <th>Tổng số lượng</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of categoryRevenue(); track item.categoryId) {
+                <tr>
+                  <td>{{ item.categoryName }}</td>
+                  <td class="currency">{{ formatCurrency(item.revenue) }}</td>
+                  <td>{{ item.orderCount }}</td>
+                  <td>{{ item.totalQuantity.toLocaleString('vi-VN') }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  }
+</div>
+

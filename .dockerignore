@@ -1,0 +1,67 @@
+# .dockerignore
+# Loại trừ các files không cần thiết khỏi Docker build context
+
+# Build outputs
+bin/
+obj/
+publish/
+dist/
+
+# Dependencies
+node_modules/
+.vs/
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+README.md
+DEPLOYMENT_GUIDE.md
+DEPLOY_SCRIPTS.md
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Test files
+**/test/
+**/tests/
+**/*.test.*
+**/*.spec.*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Angular
+.angular/
+e2e/
+
+# .NET
+*.user
+*.suo
+*.cache
+

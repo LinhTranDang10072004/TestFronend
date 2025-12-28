@@ -1,0 +1,41 @@
+<div class="pricing-container">
+  <h1>Bảng giá dịch vụ</h1>
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else {
+    @for (category of categories(); track category.id) {
+      <div class="category-section">
+        <h2>{{ category.name }}</h2>
+        @if (category.description) {
+          <p class="category-description">{{ category.description }}</p>
+        }
+        <div class="pricing-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Dịch vụ</th>
+                <th>Mô tả</th>
+                <th>Giá cơ bản</th>
+                <th>Số lượng tối thiểu</th>
+                <th>Số lượng tối đa</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (service of getServicesByCategory(category.id); track service.id) {
+                <tr class="service-row-clickable" [routerLink]="['/services', service.id]">
+                  <td class="service-name">{{ service.name }}</td>
+                  <td class="service-description">{{ service.description }}</td>
+                  <td class="service-price">{{ formatCurrency(service.basePrice) }}</td>
+                  <td>{{ service.minQuantity }}</td>
+                  <td>{{ service.maxQuantity || 'Không giới hạn' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  }
+</div>
+

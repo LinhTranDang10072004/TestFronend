@@ -1,0 +1,94 @@
+<div class="categories-container">
+  <div class="page-header">
+    <h1>Quản lý Danh mục</h1>
+    <button class="btn btn-primary" (click)="openCreateForm()">+ Tạo danh mục mới</button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+  @if (success()) {
+    <div class="alert alert-success">{{ success() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else {
+    <div class="categories-grid">
+      @for (category of categories(); track category.id) {
+        <div class="category-card">
+          <div class="category-header">
+            <h3>{{ category.name }}</h3>
+            <label class="toggle-switch">
+              <input 
+                type="checkbox" 
+                [checked]="category.isActive"
+                (change)="toggleCategoryStatus(category)"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          @if (category.description) {
+            <p class="category-description">{{ category.description }}</p>
+          }
+          <div class="category-info">
+            <span>Số dịch vụ: <strong>{{ category.serviceCount || 0 }}</strong></span>
+            <span>Thứ tự: <strong>{{ category.displayOrder }}</strong></span>
+          </div>
+          <div class="category-actions">
+            <button class="btn btn-sm btn-edit" (click)="openEditForm(category)">Sửa</button>
+            <button class="btn btn-sm btn-delete" (click)="deleteCategory(category.id)">Xóa</button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">Không có danh mục nào</div>
+      }
+    </div>
+  }
+
+  <!-- Category Form Modal -->
+  @if (showForm()) {
+    <div class="modal-overlay" (click)="closeForm()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ editingCategory() ? 'Sửa danh mục' : 'Tạo danh mục mới' }}</h2>
+          <button class="btn-close" (click)="closeForm()">×</button>
+        </div>
+
+        <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="category-form">
+          <div class="form-group">
+            <label>Tên danh mục *</label>
+            <input type="text" formControlName="name" placeholder="Tên danh mục" />
+          </div>
+
+          <div class="form-group">
+            <label>Mô tả</label>
+            <textarea formControlName="description" rows="3" placeholder="Mô tả danh mục"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Thứ tự hiển thị</label>
+              <input type="number" formControlName="displayOrder" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" formControlName="isActive" />
+                Đang hoạt động
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeForm()">Hủy</button>
+            <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid">
+              {{ editingCategory() ? 'Cập nhật' : 'Tạo mới' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
+

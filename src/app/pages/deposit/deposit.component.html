@@ -1,0 +1,181 @@
+<div class="deposit-container">
+  <h1>Nạp tiền vào tài khoản</h1>
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else {
+    <div class="deposit-content">
+      <!-- Balance Card -->
+      <div class="balance-card">
+        <h2>Số dư hiện tại</h2>
+        @if (wallet()) {
+          <div class="balance-info">
+            <p class="balance-amount">{{ formatCurrency(wallet()!.balance) }}</p>
+            <p class="balance-details">
+              Cấp thành viên: <strong>Cấp {{ wallet()!.userLevel }}</strong>
+            </p>
+            <p class="balance-details">
+              Tổng đã nạp: <strong>{{ formatCurrency(wallet()!.totalDeposit) }}</strong>
+            </p>
+          </div>
+        }
+      </div>
+
+      <!-- Deposit Form -->
+      @if (!showInstructions()) {
+        <div class="deposit-form-card">
+          <h2>Thông tin nạp tiền</h2>
+          <form [formGroup]="depositForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+              <label for="amount">Số tiền nạp (₫) *</label>
+              <input
+                type="number"
+                id="amount"
+                formControlName="amount"
+                placeholder="Nhập số tiền (tối thiểu 1,000₫)"
+                [class.error]="depositForm.get('amount')?.invalid && depositForm.get('amount')?.touched"
+              />
+              @if (depositForm.get('amount')?.invalid && depositForm.get('amount')?.touched) {
+                <span class="error-message">Số tiền tối thiểu là 1,000₫</span>
+              }
+              
+              <!-- Quick Amount Buttons -->
+              <div class="quick-amounts">
+                <p class="quick-amount-label">Chọn nhanh:</p>
+                <div class="quick-amount-buttons">
+                  @for (amount of quickAmounts; track amount) {
+                    <button
+                      type="button"
+                      class="btn-quick-amount"
+                      (click)="setQuickAmount(amount)"
+                    >
+                      {{ formatCurrency(amount) }}
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="note">Ghi chú (tùy chọn)</label>
+              <textarea
+                id="note"
+                formControlName="note"
+                rows="3"
+                placeholder="Ghi chú thêm về giao dịch..."
+              ></textarea>
+            </div>
+
+            @if (error()) {
+              <div class="alert alert-error">{{ error() }}</div>
+            }
+
+            @if (success()) {
+              <div class="alert alert-success">{{ success() }}</div>
+            }
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="submitting() || depositForm.invalid"
+            >
+              @if (submitting()) {
+                Đang tạo giao dịch...
+              } @else {
+                Nạp tiền
+              }
+            </button>
+          </form>
+        </div>
+      }
+
+      <!-- Payment Instructions -->
+      @if (showInstructions() && topupResponse()) {
+        <div class="payment-instructions-card">
+          <h2>⚠️ Thông tin chuyển khoản</h2>
+          
+          <div class="bank-info-section">
+            <h3>Thông tin tài khoản nhận tiền</h3>
+            <div class="info-row">
+              <span class="label">Ngân hàng:</span>
+              <span class="value">{{ topupResponse()!.instructions.bank }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Số tài khoản:</span>
+              <span class="value account-number">
+                {{ topupResponse()!.instructions.accountNumber }}
+                <button class="btn-copy" (click)="copyAccountNumber()" title="Copy số tài khoản">
+                  📋
+                </button>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Tên tài khoản:</span>
+              <span class="value">{{ topupResponse()!.instructions.accountName }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Số tiền:</span>
+              <span class="value amount">{{ formatCurrency(topupResponse()!.instructions.amount) }}</span>
+            </div>
+          </div>
+
+          <!-- Reference Code - QUAN TRỌNG -->
+          <div class="reference-code-section">
+            <h3>⚠️ NỘI DUNG CHUYỂN KHOẢN (BẮT BUỘC)</h3>
+            <div class="reference-code-box">
+              <code class="reference-code">{{ topupResponse()!.instructions.referenceCode }}</code>
+              <button class="btn-copy-code" (click)="copyReferenceCode()">
+                📋 Copy mã
+              </button>
+            </div>
+            <p class="warning-note">
+              ⚠️ <strong>QUAN TRỌNG:</strong> Mỗi user có mã chuyển khoản riêng. 
+              Vui lòng chuyển khoản với nội dung chính xác như trên để hệ thống tự động nhận diện bạn.
+            </p>
+          </div>
+
+          <!-- QR Code -->
+          @if (loadingQR()) {
+            <div class="qr-loading">Đang tải QR code...</div>
+          } @else if (qrCode()) {
+            <div class="qr-code-section">
+              <h3>📱 QR Code</h3>
+              <div class="qr-code-wrapper">
+                <img [src]="qrCode()!.qrImageUrl" alt="QR Code" class="qr-image" />
+                <p class="qr-note">Quét QR code để chuyển khoản nhanh</p>
+              </div>
+            </div>
+          }
+
+          <!-- User Account Info -->
+          <div class="user-account-section">
+            <h3>Số tài khoản của bạn</h3>
+            <div class="info-row">
+              <span class="label">Số tài khoản:</span>
+              <span class="value">{{ topupResponse()!.userAccount.accountNumber }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Tên:</span>
+              <span class="value">{{ topupResponse()!.userAccount.accountName }}</span>
+            </div>
+            <p class="note">{{ topupResponse()!.userAccount.note }}</p>
+          </div>
+
+          <!-- Transaction Info -->
+          <div class="transaction-info">
+            <p><strong>Mã giao dịch:</strong> {{ topupResponse()!.transaction.referenceCode }}</p>
+            <p><strong>Trạng thái:</strong> <span class="status-pending">{{ topupResponse()!.transaction.status }}</span></p>
+            <p class="note">
+              Sau khi chuyển khoản, vui lòng đợi admin xác nhận. Tiền sẽ được cộng vào tài khoản của bạn sau khi xác nhận.
+            </p>
+          </div>
+
+          <button class="btn btn-secondary" (click)="resetForm()">
+            Tạo giao dịch mới
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>
+

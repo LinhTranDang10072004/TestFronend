@@ -1,0 +1,77 @@
+<div class="orders-container">
+  <h1>Lịch sử đơn hàng</h1>
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else if (orders().length === 0) {
+    <div class="empty-state">
+      <p>Bạn chưa có đơn hàng nào</p>
+    </div>
+  } @else {
+    <div class="orders-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Dịch vụ</th>
+            <th>URL mục tiêu</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders(); track order.id) {
+            <tr>
+              <td>{{ order.orderId || '#' + order.id }}</td>
+              <td>{{ order.service.name }}</td>
+              <td class="url-cell">
+                <a [href]="order.targetUrl" target="_blank" rel="noopener">
+                  {{ order.targetUrl.length > 40 ? order.targetUrl.substring(0, 40) + '...' : order.targetUrl }}
+                </a>
+              </td>
+              <td>{{ order.quantity }}</td>
+              <td>{{ formatCurrency(order.unitPrice) }}</td>
+              <td>{{ formatCurrency(order.totalPrice) }}</td>
+              <td>
+                <span [class]="'status-badge ' + getStatusClass(order.status)">
+                  {{ getStatusText(order.status) }}
+                </span>
+              </td>
+              <td>{{ formatDate(order.createdAt) }}</td>
+              <td>
+                <a [routerLink]="['/orders', order.id]" class="btn-view">Xem chi tiết</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <button
+          [disabled]="currentPage() === 1"
+          (click)="loadOrders(currentPage() - 1)"
+          class="btn-page"
+        >
+          Trước
+        </button>
+        <span class="page-info">
+          Trang {{ currentPage() }} / {{ totalPages() }} ({{ total() }} đơn hàng)
+        </span>
+        <button
+          [disabled]="currentPage() === totalPages()"
+          (click)="loadOrders(currentPage() + 1)"
+          class="btn-page"
+        >
+          Sau
+        </button>
+      </div>
+    }
+  }
+</div>
+

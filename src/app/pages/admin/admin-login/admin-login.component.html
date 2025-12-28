@@ -1,0 +1,59 @@
+<div class="admin-login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>LIKE68 Admin</h1>
+      <p>Đăng nhập vào hệ thống quản trị</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="admin@like68.vn"
+          [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        />
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <span class="error-message">Email không hợp lệ</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mật khẩu</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        />
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <span class="error-message">Mật khẩu phải có ít nhất 6 ký tự</span>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="alert alert-error">{{ error() }}</div>
+      }
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loading() || loginForm.invalid"
+      >
+        @if (loading()) {
+          <span>Đang đăng nhập...</span>
+        } @else {
+          <span>Đăng nhập</span>
+        }
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <a routerLink="/">← Về trang chủ</a>
+    </div>
+  </div>
+</div>
+

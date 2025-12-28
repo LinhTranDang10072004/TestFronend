@@ -1,0 +1,218 @@
+<div class="services-container">
+  <div class="page-header">
+    <h1>Quản lý Dịch vụ</h1>
+    <button class="btn btn-primary" (click)="openCreateForm()">+ Tạo dịch vụ mới</button>
+  </div>
+
+  <!-- Filters & Search -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <label>Danh mục:</label>
+      <select [(ngModel)]="filterCategoryId" (change)="applyFilters()">
+        <option [value]="null">Tất cả</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="search-group">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        placeholder="Tìm kiếm dịch vụ..." 
+        class="search-input"
+      />
+    </div>
+    <button class="btn btn-secondary" (click)="clearFilters()">Xóa bộ lọc</button>
+  </div>
+
+  <!-- Messages -->
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+  @if (success()) {
+    <div class="alert alert-success">{{ success() }}</div>
+  }
+
+  <!-- Services List -->
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else {
+    <div class="services-table-wrapper">
+      <table class="services-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên dịch vụ</th>
+            <th>Danh mục</th>
+            <th>Giá cơ bản</th>
+            <th>Min/Max</th>
+            <th>Thứ tự</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (service of getFilteredServices(); track service.id) {
+            <tr>
+              <td>{{ service.id }}</td>
+              <td class="service-name">{{ service.name }}</td>
+              <td>{{ service.category.name }}</td>
+              <td class="service-price">{{ formatCurrency(service.basePrice) }}</td>
+              <td>{{ service.minQuantity }} / {{ service.maxQuantity || '∞' }}</td>
+              <td>{{ service.displayOrder }}</td>
+              <td>
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [checked]="service.isActive"
+                    (change)="toggleServiceStatus(service)"
+                  />
+                  <span class="toggle-slider"></span>
+                </label>
+                <span [class]="service.isActive ? 'badge success' : 'badge error'">
+                  {{ service.isActive ? 'Hoạt động' : 'Ngừng' }}
+                </span>
+              </td>
+              <td class="actions">
+                <button class="btn btn-sm btn-edit" (click)="openEditForm(service)">Sửa</button>
+                <button class="btn btn-sm btn-delete" (click)="deleteService(service.id)">Xóa</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="empty-state">Không có dịch vụ nào</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Service Form Modal -->
+  @if (showForm()) {
+    <div class="modal-overlay" (click)="closeForm()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ editingService() ? 'Sửa dịch vụ' : 'Tạo dịch vụ mới' }}</h2>
+          <button class="btn-close" (click)="closeForm()">×</button>
+        </div>
+
+        <form [formGroup]="serviceForm" (ngSubmit)="onSubmit()" class="service-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Danh mục *</label>
+              <select formControlName="serviceCategoryId">
+                <option value="">Chọn danh mục</option>
+                @for (category of categories(); track category.id) {
+                  <option [value]="category.id">{{ category.name }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Tên dịch vụ *</label>
+              <input type="text" formControlName="name" placeholder="Tên dịch vụ" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mô tả</label>
+            <textarea formControlName="description" rows="3" placeholder="Mô tả dịch vụ"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Giá cơ bản *</label>
+              <input type="number" formControlName="basePrice" min="0" step="0.01" />
+            </div>
+
+            <div class="form-group">
+              <label>Đơn vị *</label>
+              <input type="text" formControlName="unit" placeholder="đ" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Số lượng tối thiểu *</label>
+              <input type="number" formControlName="minQuantity" min="1" />
+            </div>
+
+            <div class="form-group">
+              <label>Số lượng tối đa</label>
+              <input type="number" formControlName="maxQuantity" min="1" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Thứ tự hiển thị</label>
+              <input type="number" formControlName="displayOrder" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label>Server</label>
+              <input type="text" formControlName="server" placeholder="Server 1" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Video URL</label>
+              <input type="url" formControlName="videoUrl" placeholder="https://youtube.com/..." />
+            </div>
+
+            <div class="form-group">
+              <label>Slug</label>
+              <input type="text" formControlName="slug" placeholder="ten-dich-vu" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Detail Content (HTML)</label>
+            <textarea formControlName="detailContent" rows="5" placeholder="Nội dung HTML chi tiết"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" formControlName="isActive" />
+              Đang hoạt động
+            </label>
+          </div>
+
+          <!-- Prices -->
+          <div class="prices-section">
+            <div class="section-header">
+              <h3>Bảng giá theo cấp độ</h3>
+              <button type="button" class="btn btn-sm btn-secondary" (click)="addPriceFormGroup()">+ Thêm giá</button>
+            </div>
+
+            <div formArrayName="prices" class="prices-list">
+              @for (price of pricesFormArray.controls; track $index) {
+                <div [formGroupName]="$index" class="price-item">
+                  <select formControlName="userLevel">
+                    <option [value]="1">Cấp 1 - Thường</option>
+                    <option [value]="2">Cấp 2 - VIP</option>
+                    <option [value]="3">Cấp 3 - Premium</option>
+                    <option [value]="4">Cấp 4 - Admin</option>
+                  </select>
+                  <input type="number" formControlName="pricePerUnit" placeholder="Giá" min="0" step="0.01" />
+                  <button type="button" class="btn btn-sm btn-delete" (click)="removePriceFormGroup($index)">Xóa</button>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeForm()">Hủy</button>
+            <button type="submit" class="btn btn-primary" [disabled]="serviceForm.invalid">
+              {{ editingService() ? 'Cập nhật' : 'Tạo mới' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
+

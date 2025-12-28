@@ -1,0 +1,100 @@
+<div class="layout-container">
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <h1 class="logo">LIKE68</h1>
+      <p class="tagline">Like khắp muôn nơi</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-orange" routerLink="/pricing">
+        <span>📄</span> Bảng giá
+      </button>
+      <button class="btn btn-green" routerLink="/deposit">
+        <span>$</span> Nạp tiền
+      </button>
+      @if (authService.user()) {
+        <button class="btn btn-blue" routerLink="/profile">
+          <span>👤</span> {{ authService.user()?.fullName }}
+        </button>
+        <button class="btn btn-logout" (click)="logout()">
+          Đăng xuất
+        </button>
+      } @else {
+        <button class="btn btn-blue" routerLink="/login">
+          <span>→</span> Đăng nhập
+        </button>
+        <button class="btn btn-light-blue" routerLink="/register">
+          <span>👤</span> Đăng ký
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="main-content-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" [class.collapsed]="!sidebarOpen()">
+      <div class="sidebar-header">
+        <h2 class="sidebar-logo">LIKE68</h2>
+        <p class="sidebar-tagline">Like khắp muôn nơi</p>
+      </div>
+
+      @if (authService.user()) {
+        <div class="user-info">
+          <p class="greeting">Hi! {{ authService.user()?.fullName }}!</p>
+          <p class="user-level">{{ getUserLevelText(authService.user()?.userLevel || 1) }}</p>
+          <div class="balance-section">
+            <p class="balance">Số dư: <span class="balance-amount">{{ formatCurrency(authService.user()?.balance || 0) }}</span></p>
+            <button class="btn-deposit-small" routerLink="/deposit">$ Nạp tiền</button>
+          </div>
+        </div>
+      }
+
+      <nav class="sidebar-nav">
+        @for (category of categories(); track category.id) {
+          <div class="nav-section">
+            <div class="nav-section-header" (click)="loadServices(category.id)">
+              <span class="nav-section-title">DỊCH VỤ {{ category.name.toUpperCase() }}</span>
+              <span class="nav-arrow">→</span>
+            </div>
+            <ul class="nav-list">
+              @for (service of getServicesByCategory(category.id); track service.id) {
+                <li>
+                  @if (service.slug) {
+                    <a [routerLink]="['/dich-vu', service.slug]" routerLinkActive="active">
+                      <span class="service-icon">{{ getServiceIcon(service.name) }}</span>
+                      {{ service.name }} - {{ formatCurrency(service.basePrice) }}
+                    </a>
+                  } @else {
+                    <a [routerLink]="['/services', service.id]" routerLinkActive="active">
+                      <span class="service-icon">{{ getServiceIcon(service.name) }}</span>
+                      {{ service.name }} - {{ formatCurrency(service.basePrice) }}
+                    </a>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <!-- Notifications -->
+  @if (notifications().length > 0) {
+    <div class="notification-panel">
+      <div class="notification-header">
+        <span>🔔</span> {{ notifications()[0].title }}
+      </div>
+      <div class="notification-content">
+        <p>{{ notifications()[0].content }}</p>
+        <button class="btn-notification">• Nhắn tin với Admin</button>
+      </div>
+    </div>
+  }
+</div>
+

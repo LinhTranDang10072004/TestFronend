@@ -1,0 +1,179 @@
+<div class="home-container">
+  @if (authService.isAuthenticated()) {
+    <!-- Đã đăng nhập: Hiển thị user profile -->
+    <div class="user-profile-section">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-info">
+        <h2>{{ authService.user()?.fullName || authService.user()?.email || 'User' }}</h2>
+        <p>Thành viên Cấp {{ authService.user()?.userLevel || 1 }}</p>
+        <p class="balance">Số dư: {{ formatCurrency(authService.user()?.balance || 0) }}</p>
+      </div>
+    </div>
+
+    <div class="intro-section">
+      <h1 class="main-title">Like68.vn - Ổn định, hiệu quả, lâu dài</h1>
+      <p class="description">
+        Like68.vn với phương châm xây dựng một hệ thống mang đến lợi ích cho người sử dụng. 
+        Chúng tôi chỉ cung cấp các dịch vụ như tăng like, comment, share, view, tăng mắt, 
+        likepage, follow, Facebook, Tiktok, Instagram, Shopee, Youtube...và một số dịch vụ khác 
+        để hỗ trợ cá nhân được nhiều tương tác hơn, các shop bán hàng tốt và hiệu quả hơn.
+      </p>
+      <div class="warning-box">
+        <strong>Chú ý:</strong> Các dịch vụ khác như Hack nick facebook, report fanpage, đọc trộm tin nhắn, 
+        đánh giá xấu, dìm hàng, seeding vi phạm pháp luật Việt Nam như Cờ bạc, lô đề, đá gà, vào bờ, 
+        tiền ảo, vũ khí, mại dâm, chính trị... Like68 tuyệt đối không nhận và sẽ Khóa tài khoản ngay 
+        nếu phát hiện
+      </div>
+    </div>
+
+    <div class="services-section">
+      <h2 class="section-title">SỬ DỤNG CÁC DỊCH VỤ NHIỀU NGƯỜI DÙNG NHẤT TẠI LIKE68.VN</h2>
+
+      @if (loading()) {
+        <div class="loading">Đang tải...</div>
+      } @else {
+        @for (categoryId of getCategoryIds(); track categoryId) {
+          <div class="category-section">
+            <div class="subsection-header">
+              <h3 class="subsection-title">{{ getCategoryName(categoryId) }}</h3>
+              <span class="arrow-icon">➡</span>
+            </div>
+            
+            <div class="services-grid">
+              @for (service of getServicesByCategory(categoryId); track service.id) {
+                <div class="service-card" 
+                     [routerLink]="getServiceRoute(service)"
+                     (click)="onServiceClick(service)">
+                  <div class="service-icon">{{ getServiceIcon(service.name) }}</div>
+                  <h3 class="service-title">{{ service.title || service.name }}</h3>
+                  <p class="service-description">{{ service.description || 'Không có mô tả' }}</p>
+                  
+                  @if (service.videoUrl) {
+                    <div class="service-video-preview">
+                      <span class="video-badge">📹 Có video hướng dẫn</span>
+                    </div>
+                  }
+                  
+                  <div class="service-info">
+                    <span class="service-price">
+                      {{ formatCurrency(service.basePrice || 0) }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  } @else {
+    <!-- Chưa đăng nhập: Layout 2 cột -->
+    <div class="login-notice-banner">
+      <p>Bạn cần đăng nhập để sử dụng chức năng này, nếu chưa có tài khoản <a routerLink="/register">Đăng ký ngay</a></p>
+    </div>
+
+    <div class="two-column-layout">
+      <!-- Cột trái: Form đăng nhập -->
+      <div class="left-column">
+        <div class="security-notice">
+          <p><strong>ĐẢM BẢO AN TOÀN:</strong> Tất cả các dịch vụ tại Like68.vn đều KHÔNG yêu cầu bạn đăng nhập bằng tài khoản Facebook.</p>
+        </div>
+
+        <div class="login-form-card">
+          <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" class="login-form">
+            <div class="form-group">
+              <label for="username">Tên đăng nhập</label>
+              <input
+                type="text"
+                id="username"
+                formControlName="username"
+                placeholder="Tên đăng nhập Like68"
+                [class.error]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+              />
+              @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+                <span class="error-message">Tên đăng nhập là bắt buộc</span>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="password">Mật khẩu</label>
+              <input
+                type="password"
+                id="password"
+                formControlName="password"
+                placeholder="Mật khẩu Like68"
+                [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+              />
+              @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                <span class="error-message">Mật khẩu phải có ít nhất 6 ký tự</span>
+              }
+            </div>
+
+            @if (loginError()) {
+              <div class="alert alert-error">{{ loginError() }}</div>
+            }
+
+            <button type="submit" class="btn btn-primary" [disabled]="loginLoading() || loginForm.invalid">
+              @if (loginLoading()) {
+                <span>Đang đăng nhập...</span>
+              } @else {
+                <span>ĐĂNG NHẬP</span>
+              }
+            </button>
+
+            <div class="forgot-password-link">
+              <a routerLink="/forgot-password">Quên mật khẩu?</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Cột phải: Danh sách dịch vụ -->
+      <div class="right-column">
+        <div class="intro-section">
+          <h1 class="main-title">Hướng dẫn tăng like bài viết Facebook tại Like68</h1>
+        </div>
+
+        <div class="services-section">
+          @if (loading()) {
+            <div class="loading">Đang tải...</div>
+          } @else {
+            @for (categoryId of getCategoryIds(); track categoryId) {
+              <div class="category-section">
+                <div class="subsection-header">
+                  <h3 class="subsection-title">{{ getCategoryName(categoryId) }}</h3>
+                  <span class="arrow-icon">➡</span>
+                </div>
+                
+                <div class="services-grid">
+                  @for (service of getServicesByCategory(categoryId); track service.id) {
+                    <div class="service-card" 
+                         [routerLink]="getServiceRoute(service)"
+                         (click)="onServiceClick(service)">
+                      <div class="service-icon">{{ getServiceIcon(service.name) }}</div>
+                      <h3 class="service-title">{{ service.title || service.name }}</h3>
+                      <p class="service-description">{{ service.description || 'Không có mô tả' }}</p>
+                      
+                      @if (service.videoUrl) {
+                        <div class="service-video-preview">
+                          <span class="video-badge">📹 Có video hướng dẫn</span>
+                        </div>
+                      }
+                      
+                      <div class="service-info">
+                        <span class="service-price">
+                          {{ formatCurrency(service.basePrice || 0) }}
+                        </span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+

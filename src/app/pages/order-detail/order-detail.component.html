@@ -1,0 +1,91 @@
+@if (loading()) {
+  <div class="loading">Đang tải...</div>
+} @else if (order()) {
+  <div class="order-detail-container">
+    <div class="order-header">
+      <a routerLink="/orders" class="back-link">← Quay lại danh sách đơn hàng</a>
+      <h1>Chi tiết đơn hàng</h1>
+    </div>
+
+    <div class="order-info">
+      <div class="info-section">
+        <h2>Thông tin đơn hàng</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">Mã đơn hàng:</span>
+            <span class="value">{{ order()!.orderId || '#' + order()!.id }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Trạng thái:</span>
+            <span [class]="'status-badge ' + getStatusClass(order()!.status)">
+              {{ getStatusText(order()!.status) }}
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="label">Ngày tạo:</span>
+            <span class="value">{{ formatDate(order()!.createdAt) }}</span>
+          </div>
+          @if (order()!.completedAt) {
+            <div class="info-item">
+              <span class="label">Ngày hoàn thành:</span>
+              <span class="value">{{ formatDate(order()!.completedAt) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>Thông tin dịch vụ</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">Dịch vụ:</span>
+            <span class="value">{{ order()!.service.name }}</span>
+          </div>
+          @if (order()!.service.description) {
+            <div class="info-item full-width">
+              <span class="label">Mô tả:</span>
+              <span class="value">{{ order()!.service.description }}</span>
+            </div>
+          }
+          <div class="info-item">
+            <span class="label">Danh mục:</span>
+            <span class="value">{{ order()!.service.category?.name || '-' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>Chi tiết đơn hàng</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">URL mục tiêu:</span>
+            <span class="value">
+              <a [href]="order()!.targetUrl" target="_blank" rel="noopener">
+                {{ order()!.targetUrl }}
+              </a>
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="label">Số lượng:</span>
+            <span class="value">{{ order()!.quantity }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Đơn giá:</span>
+            <span class="value">{{ formatCurrency(order()!.unitPrice) }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Tổng tiền:</span>
+            <span class="value highlight">{{ formatCurrency(order()!.totalPrice) }}</span>
+          </div>
+          @if (order()!.notes) {
+            <div class="info-item full-width">
+              <span class="label">Ghi chú:</span>
+              <span class="value">{{ order()!.notes }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
+

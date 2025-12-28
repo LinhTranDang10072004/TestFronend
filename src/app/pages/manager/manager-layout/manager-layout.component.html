@@ -1,0 +1,47 @@
+<div class="manager-layout">
+  <!-- Top Header -->
+  <header class="manager-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" (click)="toggleSidebar()">
+        <span>☰</span>
+      </button>
+      <h1 class="manager-title">LIKE68 Manager</h1>
+    </div>
+    <div class="header-right">
+      <span class="user-info">{{ authService.user()?.fullName }}</span>
+      <button class="btn-logout" (click)="logout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <div class="manager-content-wrapper">
+    <!-- Sidebar -->
+    <aside class="manager-sidebar" [class.collapsed]="!sidebarOpen()">
+      <nav class="sidebar-nav">
+        <a routerLink="/" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Về trang chủ</span>
+        </a>
+        <a 
+          routerLink="/manager/services" 
+          routerLinkActive="active" 
+          class="nav-item">
+          <span class="nav-icon">🔧</span>
+          <span class="nav-text">Quản lý Dịch vụ</span>
+        </a>
+        <a 
+          routerLink="/manager/categories" 
+          routerLinkActive="active" 
+          class="nav-item">
+          <span class="nav-icon">📁</span>
+          <span class="nav-text">Quản lý Danh mục</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="manager-main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+

@@ -1,0 +1,124 @@
+@if (loading()) {
+  <div class="loading">
+    <p>Đang tải thông tin dịch vụ...</p>
+  </div>
+} @else if (error()) {
+  <div class="error-container">
+    <div class="error-message-box">
+      <h2>⚠️ Lỗi khi tải dịch vụ</h2>
+      <p>{{ error() }}</p>
+      <div class="error-actions">
+        <button class="btn btn-primary" (click)="retry()">Thử lại</button>
+        <button class="btn btn-secondary" (click)="router.navigate(['/'])">Về trang chủ</button>
+      </div>
+    </div>
+  </div>
+} @else if (serviceDetail()) {
+  <div class="service-detail-container">
+    <div class="header-with-video">
+      <div class="service-header">
+        <h1>{{ serviceDetail()!.title || serviceDetail()!.content.title || serviceDetail()!.service.name }}</h1>
+        <p class="service-description">{{ serviceDetail()!.service.description }}</p>
+      </div>
+
+      @if (serviceDetail()!.content.videoUrl) {
+        <div class="video-section">
+          <h3>Video hướng dẫn</h3>
+          <div class="video-wrapper">
+            @if (getYouTubeEmbedUrl(serviceDetail()!.content.videoUrl)) {
+              <iframe
+                [src]="getYouTubeEmbedUrl(serviceDetail()!.content.videoUrl)!"
+                title="Video hướng dẫn"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="price-table-section">
+      <h2>Bảng giá cập nhật {{ getCurrentDate() }}</h2>
+      <div class="price-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Dịch vụ</th>
+              <th>Giá</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="service-row-clickable" [routerLink]="['/services', serviceDetail()!.service.id]">
+              <td class="service-name-cell">
+                <span class="service-link">{{ serviceDetail()!.service.name }}</span>
+              </td>
+              <td class="price-cell">{{ formatCurrency(serviceDetail()!.service.basePrice) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-sections">
+      @for (section of serviceDetail()!.content.sections; track section.title) {
+        <div class="content-section">
+          <h2>{{ section.title }}</h2>
+          <div class="section-content" [innerHTML]="section.content"></div>
+        </div>
+      }
+    </div>
+
+    <div class="service-info">
+      <div class="info-card">
+        <h3>Thông tin dịch vụ</h3>
+        <div class="info-item">
+          <span class="label">Danh mục:</span>
+          <span class="value">{{ serviceDetail()!.service.category.name }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Giá cơ bản:</span>
+          <span class="value">{{ formatCurrency(serviceDetail()!.service.basePrice) }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Số lượng tối thiểu:</span>
+          <span class="value">{{ serviceDetail()!.service.minQuantity }}</span>
+        </div>
+        @if (serviceDetail()!.service.maxQuantity) {
+          <div class="info-item">
+            <span class="label">Số lượng tối đa:</span>
+            <span class="value">{{ serviceDetail()!.service.maxQuantity }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (serviceDetail()!.relatedServices.length > 0) {
+      <div class="related-services-section">
+        <h2>Dịch vụ liên quan</h2>
+        <div class="related-services-grid">
+          @for (related of serviceDetail()!.relatedServices; track related.id) {
+            <a 
+              [routerLink]="related.slug ? ['/dich-vu', related.slug] : ['/services', related.id]" 
+              class="related-service-card"
+            >
+              <h3>{{ related.name }}</h3>
+              <p class="related-price">{{ formatCurrency(related.basePrice) }}</p>
+            </a>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="contact-info-section">
+      <h2>Thông tin liên hệ</h2>
+      <div class="contact-info">
+        <p><strong>Website:</strong> {{ serviceDetail()!.content.contactInfo.website }}</p>
+        <p><strong>Email:</strong> {{ serviceDetail()!.content.contactInfo.email }}</p>
+        <p><strong>Fanpage:</strong> {{ serviceDetail()!.content.contactInfo.fanpage }}</p>
+        <p><strong>Địa chỉ:</strong> {{ serviceDetail()!.content.contactInfo.address }}</p>
+      </div>
+    </div>
+  </div>
+}

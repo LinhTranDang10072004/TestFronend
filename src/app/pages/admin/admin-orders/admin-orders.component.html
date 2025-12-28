@@ -1,0 +1,113 @@
+<div class="orders-container">
+  <div class="page-header">
+    <h1>Quản lý Đơn hàng</h1>
+    <div class="filters">
+      <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Pending">Pending</option>
+        <option value="Processing">Processing</option>
+        <option value="Completed">Completed</option>
+        <option value="Failed">Failed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <input type="date" [(ngModel)]="startDate" placeholder="Từ ngày" />
+      <input type="date" [(ngModel)]="endDate" placeholder="Đến ngày" />
+      <button class="btn btn-primary" (click)="applyFilters()">Lọc</button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">Đang tải...</div>
+  } @else if (ordersResponse()) {
+    <div class="orders-info">
+      <p>Tổng: {{ ordersResponse()!.total }} đơn hàng</p>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Người dùng</th>
+            <th>Dịch vụ</th>
+            <th>URL mục tiêu</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Hoàn thành</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of ordersResponse()!.data; track order.id) {
+            <tr>
+              <td>{{ order.id }}</td>
+              <td>
+                <div class="user-info">
+                  <div class="user-name">{{ order.userName }}</div>
+                  <div class="user-email">{{ order.userEmail }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="service-info">
+                  <div class="service-name">{{ order.serviceName }}</div>
+                  <div class="category-name">{{ order.categoryName }}</div>
+                </div>
+              </td>
+              <td class="url-cell">
+                <a [href]="order.targetUrl" target="_blank" class="url-link">{{ order.targetUrl }}</a>
+              </td>
+              <td>{{ order.quantity.toLocaleString('vi-VN') }}</td>
+              <td class="currency">{{ formatCurrency(order.unitPrice) }}</td>
+              <td class="currency total">{{ formatCurrency(order.totalPrice) }}</td>
+              <td>
+                <span [class]="'badge ' + getStatusClass(order.status)">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>{{ formatDate(order.createdAt) }}</td>
+              <td>
+                @if (order.completedAt) {
+                  {{ formatDate(order.completedAt) }}
+                } @else {
+                  -
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="10" class="empty-state">Không có đơn hàng nào</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (ordersResponse()!.totalPages > 1) {
+      <div class="pagination">
+        <button 
+          class="btn btn-secondary" 
+          [disabled]="currentPage() === 1"
+          (click)="goToPage(currentPage() - 1)">
+          ← Trước
+        </button>
+        <span class="page-info">
+          Trang {{ currentPage() }} / {{ ordersResponse()!.totalPages }}
+        </span>
+        <button 
+          class="btn btn-secondary"
+          [disabled]="currentPage() === ordersResponse()!.totalPages"
+          (click)="goToPage(currentPage() + 1)">
+          Sau →
+        </button>
+      </div>
+    }
+  }
+</div>
+

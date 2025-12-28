@@ -1,0 +1,110 @@
+.pricing-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.category-section {
+  margin-bottom: 40px;
+}
+
+.category-section h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.category-description {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.pricing-table {
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: #4caf50;
+  color: white;
+}
+
+th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+  color: #666;
+}
+
+tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.service-row-clickable {
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.service-row-clickable:hover {
+  background-color: #f0f8f0;
+  transform: translateX(2px);
+}
+
+.service-name {
+  font-weight: 600;
+  color: #4caf50;
+  transition: color 0.3s;
+}
+
+.service-row-clickable:hover .service-name {
+  color: #45a049;
+  text-decoration: underline;
+}
+
+.service-description {
+  max-width: 300px;
+}
+
+.service-price {
+  color: #4caf50;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .pricing-table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
+
